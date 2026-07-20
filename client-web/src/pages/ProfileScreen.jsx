@@ -1,28 +1,54 @@
 import React, { useContext } from 'react';
 import { UserContext } from '../context/UserContext';
+import { FaMoon, FaSun, FaSignOutAlt } from 'react-icons/fa';
 
 const ProfileScreen = () => {
-  const { user } = useContext(UserContext);
+  const { user, profile, theme, toggleTheme, logout } = useContext(UserContext);
+  const isDark = theme === 'dark';
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-b from-gray-100 to-gray-200 px-4">
-      <div className="bg-white p-8 rounded-2xl shadow-lg max-w-md w-full border border-gray-200">
-        <h2 className="text-3xl font-bold text-center text-purple-700 mb-6">👤 Profile</h2>
-        
-        {user ? (
-          <div className="space-y-4 text-gray-700">
-            <div className="flex justify-between">
-              <span className="font-semibold">Name:</span>
-              <span>{user.name}</span>
+    <div className={`min-h-screen px-4 pb-24 pt-6 ${isDark ? 'bg-slate-950 text-white' : 'bg-slate-50 text-slate-900'}`}>
+      <div className="mx-auto max-w-4xl space-y-6">
+        <section className={`rounded-3xl border p-6 ${isDark ? 'border-slate-800 bg-slate-900' : 'border-slate-200 bg-white'}`}>
+          <div className="flex items-center justify-between">
+            <div>
+              <p className={`text-sm ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>Profile</p>
+              <h2 className="mt-1 text-3xl font-semibold">{user?.name || 'Athlete'}</h2>
             </div>
-            <div className="flex justify-between">
-              <span className="font-semibold">Email:</span>
-              <span>{user.email}</span>
+            <button
+              onClick={toggleTheme}
+              className={`rounded-2xl p-3 ${isDark ? 'bg-slate-950 text-slate-200' : 'bg-slate-100 text-slate-700'}`}
+            >
+              {isDark ? <FaSun /> : <FaMoon />}
+            </button>
+          </div>
+
+          <div className="mt-6 grid gap-4 sm:grid-cols-2">
+            <div className={`rounded-2xl p-4 ${isDark ? 'bg-slate-950' : 'bg-slate-50'}`}>
+              <p className={`text-sm ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>Email</p>
+              <p className="mt-1 font-medium">{user?.email}</p>
+            </div>
+            <div className={`rounded-2xl p-4 ${isDark ? 'bg-slate-950' : 'bg-slate-50'}`}>
+              <p className={`text-sm ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>Goal</p>
+              <p className="mt-1 font-medium">{profile.goal}</p>
+            </div>
+            <div className={`rounded-2xl p-4 ${isDark ? 'bg-slate-950' : 'bg-slate-50'}`}>
+              <p className={`text-sm ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>Weight</p>
+              <p className="mt-1 font-medium">{profile.weight} kg</p>
+            </div>
+            <div className={`rounded-2xl p-4 ${isDark ? 'bg-slate-950' : 'bg-slate-50'}`}>
+              <p className={`text-sm ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>Height</p>
+              <p className="mt-1 font-medium">{profile.height} cm</p>
             </div>
           </div>
-        ) : (
-          <p className="text-center text-red-500">No user data available.</p>
-        )}
+        </section>
+
+        <button
+          onClick={logout}
+          className={`flex w-full items-center justify-center gap-2 rounded-3xl px-4 py-3 ${isDark ? 'bg-red-500/10 text-red-300' : 'bg-red-50 text-red-600'}`}
+        >
+          <FaSignOutAlt /> Logout
+        </button>
       </div>
     </div>
   );

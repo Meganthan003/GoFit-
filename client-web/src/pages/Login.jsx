@@ -1,4 +1,5 @@
 import React, { useState, useContext } from 'react';
+import { Link } from 'react-router-dom';
 import { UserContext } from '../context/UserContext';
 
 const Login = () => {
@@ -12,16 +13,17 @@ const Login = () => {
   };
 
   return (
-    <div className="flex items-center justify-center min-h-screen bg-gradient-to-b from-gray-100 to-gray-200 px-4">
-      <div className="w-full max-w-md bg-white rounded-2xl shadow-lg p-8 border border-gray-200">
-        <h2 className="text-3xl font-bold text-center text-blue-600 mb-6">Login to Fitly</h2>
-        <form onSubmit={handleSubmit} className="flex flex-col gap-5">
+    <div className="flex min-h-screen items-center justify-center bg-slate-950 px-4 py-10 text-white">
+      <div className="w-full max-w-md rounded-3xl border border-slate-800 bg-slate-900 p-8 shadow-2xl">
+        <p className="text-sm text-emerald-400">Welcome back</p>
+        <h2 className="mt-2 text-3xl font-semibold">Login to Fitly</h2>
+        <form onSubmit={handleSubmit} className="mt-6 space-y-4">
           <input
             type="email"
             placeholder="Email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 transition"
+            className="w-full rounded-2xl border border-slate-700 bg-slate-950 px-4 py-3 outline-none focus:border-emerald-500"
             required
           />
           <input
@@ -29,18 +31,19 @@ const Login = () => {
             placeholder="Password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            className="p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 transition"
+            className="w-full rounded-2xl border border-slate-700 bg-slate-950 px-4 py-3 outline-none focus:border-emerald-500"
             required
           />
           <button
             type="submit"
-            className="bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 rounded-lg transition duration-200"
+            className="w-full rounded-2xl bg-gradient-to-r from-emerald-500 to-cyan-500 px-4 py-3 font-semibold text-slate-950"
           >
             Login
           </button>
         </form>
-        <p className="mt-4 text-center text-sm text-gray-600">
-          Don't have an account? <a href="/register" className="text-blue-600 hover:underline">Register</a>
+        <p className="mt-4 text-center text-sm text-slate-400">
+          Don’t have an account?{' '}
+          <Link to="/register" className="text-emerald-300">Register</Link>
         </p>
       </div>
     </div>

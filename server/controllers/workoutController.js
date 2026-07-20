@@ -1,9 +1,31 @@
 const Workout = require("../models/Workout");
 
 const createWorkout = async (req, res) => {
-  const { type, duration, calories } = req.body;
+  const {
+    type,
+    duration,
+    calories,
+    goal,
+    difficulty,
+    sets,
+    reps,
+    rest,
+    instructions,
+  } = req.body;
+
   try {
-    const workout = await Workout.create({ type, duration, calories, user: req.user });
+    const workout = await Workout.create({
+      type,
+      duration,
+      calories,
+      goal,
+      difficulty,
+      sets,
+      reps,
+      rest,
+      instructions,
+      user: req.user,
+    });
     res.status(201).json(workout);
   } catch (err) {
     res.status(500).json({ message: "Failed to create workout" });

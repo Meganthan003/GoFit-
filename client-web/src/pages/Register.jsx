@@ -1,4 +1,5 @@
 import React, { useState, useContext } from 'react';
+import { Link } from 'react-router-dom';
 import { UserContext } from '../context/UserContext';
 
 const Register = () => {
@@ -13,16 +14,17 @@ const Register = () => {
   };
 
   return (
-    <div className="flex items-center justify-center min-h-screen bg-gradient-to-b from-gray-100 to-gray-200 px-4">
-      <div className="bg-white p-8 rounded-2xl shadow-lg max-w-md w-full border border-gray-200">
-        <h2 className="text-3xl font-bold text-center text-green-600 mb-6">Create an Account</h2>
-        <form onSubmit={handleSubmit} className="flex flex-col gap-5">
+    <div className="flex min-h-screen items-center justify-center bg-slate-950 px-4 py-10 text-white">
+      <div className="w-full max-w-md rounded-3xl border border-slate-800 bg-slate-900 p-8 shadow-2xl">
+        <p className="text-sm text-emerald-400">Start your journey</p>
+        <h2 className="mt-2 text-3xl font-semibold">Create an account</h2>
+        <form onSubmit={handleSubmit} className="mt-6 space-y-4">
           <input
             type="text"
             placeholder="Full Name"
             value={name}
             onChange={(e) => setName(e.target.value)}
-            className="p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 transition"
+            className="w-full rounded-2xl border border-slate-700 bg-slate-950 px-4 py-3 outline-none focus:border-emerald-500"
             required
           />
           <input
@@ -30,7 +32,7 @@ const Register = () => {
             placeholder="Email Address"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 transition"
+            className="w-full rounded-2xl border border-slate-700 bg-slate-950 px-4 py-3 outline-none focus:border-emerald-500"
             required
           />
           <input
@@ -38,18 +40,19 @@ const Register = () => {
             placeholder="Password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            className="p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 transition"
+            className="w-full rounded-2xl border border-slate-700 bg-slate-950 px-4 py-3 outline-none focus:border-emerald-500"
             required
           />
           <button
             type="submit"
-            className="bg-green-600 hover:bg-green-700 text-white font-medium py-2 rounded-lg transition duration-200"
+            className="w-full rounded-2xl bg-gradient-to-r from-emerald-500 to-cyan-500 px-4 py-3 font-semibold text-slate-950"
           >
             Register
           </button>
         </form>
-        <p className="mt-4 text-center text-sm text-gray-600">
-          Already have an account? <a href="/login" className="text-green-600 hover:underline">Login</a>
+        <p className="mt-4 text-center text-sm text-slate-400">
+          Already have an account?{' '}
+          <Link to="/login" className="text-emerald-300">Login</Link>
         </p>
       </div>
     </div>
