@@ -16,7 +16,7 @@ const Login = () => {
     <div className="flex min-h-screen items-center justify-center bg-slate-950 px-4 py-10 text-white">
       <div className="w-full max-w-md rounded-3xl border border-slate-800 bg-slate-900 p-8 shadow-2xl">
         <p className="text-sm text-emerald-400">Welcome back</p>
-        <h2 className="mt-2 text-3xl font-semibold">Login to Fitly</h2>
+        <h2 className="mt-2 text-3xl font-semibold">Login to GoFit</h2>
         <form onSubmit={handleSubmit} className="mt-6 space-y-4">
           <input
             type="email"

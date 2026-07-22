@@ -14,7 +14,7 @@ const NavBar = () => {
           <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-500 to-cyan-500 text-slate-950">
             <FaDumbbell />
           </span>
-          Fitly
+          GoFit
         </Link>
 
         {user ? (

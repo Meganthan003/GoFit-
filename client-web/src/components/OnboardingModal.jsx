@@ -38,7 +38,7 @@ const OnboardingModal = () => {
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 p-4 backdrop-blur-sm">
       <div className="w-full max-w-2xl rounded-3xl border border-slate-800 bg-slate-900 p-6 shadow-2xl">
         <div className="mb-6">
-          <p className="text-sm text-emerald-400">Welcome to Fitly</p>
+          <p className="text-sm text-emerald-400">Welcome to GoFit</p>
           <h2 className="mt-1 text-2xl font-semibold text-white">Let’s personalize your plan</h2>
         </div>
 

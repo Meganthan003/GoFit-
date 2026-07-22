@@ -20,20 +20,20 @@ const HomeScreen = () => {
   const [workoutForm, setWorkoutForm] = useState({ type: 'Cardio', duration: '20', calories: '180' });
   const [weightForm, setWeightForm] = useState('');
   const [mealEntries, setMealEntries] = useState(() => {
-    const stored = localStorage.getItem('fitlyMeals');
+    const stored = localStorage.getItem('GoFitMeals');
     return stored ? JSON.parse(stored) : [];
   });
   const [weightEntries, setWeightEntries] = useState(() => {
-    const stored = localStorage.getItem('fitlyWeights');
+    const stored = localStorage.getItem('GoFitWeights');
     return stored ? JSON.parse(stored) : [];
   });
 
   useEffect(() => {
-    localStorage.setItem('fitlyMeals', JSON.stringify(mealEntries));
+    localStorage.setItem('GoFitMeals', JSON.stringify(mealEntries));
   }, [mealEntries]);
 
   useEffect(() => {
-    localStorage.setItem('fitlyWeights', JSON.stringify(weightEntries));
+    localStorage.setItem('GoFitWeights', JSON.stringify(weightEntries));
   }, [weightEntries]);
 
   const totalWorkouts = workouts.length;
@@ -109,7 +109,7 @@ const HomeScreen = () => {
           <div className="flex items-start justify-between gap-3">
             <div>
               <p className="text-sm text-slate-300">{greeting()},</p>
-              <h1 className="mt-1 text-3xl font-semibold">Kuldeep</h1>
+              <h1 className="mt-1 text-3xl font-semibold">Meganthan</h1>
               <p className="mt-2 text-sm text-slate-400">“Discipline builds the future you want.”</p>
             </div>
             <div className="rounded-2xl bg-emerald-500/10 px-3 py-2 text-sm text-emerald-300">

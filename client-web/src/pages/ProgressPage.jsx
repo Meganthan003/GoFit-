@@ -5,12 +5,12 @@ const weeklyBars = [72, 58, 84, 91, 76, 88, 96];
 const ProgressPage = () => {
   const fileInputRef = useRef(null);
   const [photos, setPhotos] = useState(() => {
-    const stored = localStorage.getItem('fitlyProgressPhotos');
+    const stored = localStorage.getItem('GoFitProgressPhotos');
     return stored ? JSON.parse(stored) : [];
   });
 
   useEffect(() => {
-    localStorage.setItem('fitlyProgressPhotos', JSON.stringify(photos));
+    localStorage.setItem('GoFitProgressPhotos', JSON.stringify(photos));
   }, [photos]);
 
   const handleUpload = (event) => {

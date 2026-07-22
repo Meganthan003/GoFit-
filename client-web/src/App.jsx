@@ -41,10 +41,10 @@ const AppContent = () => {
 
       <footer className={`pb-24 text-center text-xs md:pb-6 ${isDark ? 'text-slate-500' : 'text-slate-400'}`}>
         <div className="mx-auto max-w-6xl px-4 py-6">
-          <p>Developed by Kuldeep Vishwas</p>
+          <p>Developed by Meganthan Muthusamy</p>
           <p>All rights reserved</p>
-          <a href="mailto:kuldeepvishwas590@gmail.com" className="text-emerald-400 hover:underline">
-            kuldeepvishwas590@gmail.com
+          <a href="mailto:meganthan06@gmail.com" className="text-emerald-400 hover:underline">
+            meganthan06@gmail.com
           </a>
         </div>
       </footer>

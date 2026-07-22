@@ -9,7 +9,7 @@ const sampleMeals = [
 
 const NutritionPage = () => {
   const [meals, setMeals] = useState(() => {
-    const stored = localStorage.getItem('fitlyMeals');
+    const stored = localStorage.getItem('GoFitMeals');
     return stored ? JSON.parse(stored) : sampleMeals;
   });
   const [showForm, setShowForm] = useState(false);
@@ -20,7 +20,7 @@ const NutritionPage = () => {
   });
 
   useEffect(() => {
-    localStorage.setItem('fitlyMeals', JSON.stringify(meals));
+    localStorage.setItem('GoFitMeals', JSON.stringify(meals));
   }, [meals]);
 
   const totals = useMemo(() => {
