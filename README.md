@@ -1,6 +1,6 @@
-# Fitly - Full Stack Fitness Tracker App & Website
+# GoFit - Full Stack Fitness Tracker App & Website
 
-Fitly is a full-stack fitness tracker application that helps users log, view, and manage their workouts. It consists of:
+GoFit is a full-stack fitness tracker application that helps users log, view, and manage their workouts. It consists of:
 - **Backend**: Node.js/Express REST API with MongoDB
 - **Web Frontend**: React.js (Vite, TailwindCSS)
 - **Mobile App**: React Native (Expo)
@@ -33,7 +33,7 @@ Fitly is a full-stack fitness tracker application that helps users log, view, an
 ## Project Structure
 
 ```
-Fitly - Fitness Tarcker App/
+GoFit - Fitness Tarcker App/
   client-app/      # React Native mobile app (Expo)
   client-web/      # React.js web frontend (Vite)
   server/          # Node.js/Express backend API
